@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>회원 상세 조회</title>
+<link rel="stylesheet" href="">
+</head>
+<body>
+<div class="container">
+<h2>회원 상세조회</h2>
+<form id="detailForm" method="post" >
+<input type="hidden" name="id" th:value="${member.id}">
+<table class="board_detail">
+<tbody>
+<tr>
+<th>아이디</th>
+<td th:text="${member.id}">아이디</td>
+</tr>
+<tr>
+<th>비밀번호</th>
+<td><input type="password" name="pwd" th:value="${member.pwd}" required></td>
+</tr>
+<tr>
+<th>주소</th>
+<td><input type="text" name="addr" th:value="${member.addr}"></td>
+</tr>
+<tr>
+<th>전화번호</th>
+<td><input type="text" name="tel" th:value="${member.tel}"></td>
+</tr>
+</tbody>
+</table>
+
+<div style="margin-top: 10px;">
+<a th:href="@{/member/openMemberList.do}" class="btn">목록으로</a>
+<button type="button" class="btn" onclick="submitForm('/member/updateMember.do')">수정하기</button>
+<button type="button" class="btn" onclick="submitForm('/member/deleteMember.do')">삭제하기</button>
+</div>
+</form>
+</div>
+
+<script>
+function submitForm(actionPath) {
+	let form = document.getElementById("detailForm");
+	
+	if(actionPath.includes("deleteMember.do")) {
+		if(!confirm("정말로 이 회원을 삭제하시겠습니까?")) {
+			return;
+		}
+	}
+	
+	form.action = actionPath;
+	form.submit();
+}
+</script>
+</body>
+</html>
